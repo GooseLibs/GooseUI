@@ -1,0 +1,30 @@
+
+[
+  {
+    "label": "CMake Debug: WindowTest",
+    "terminal": "integrated",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": "CMake: Build",
+    "program": "build/tests/WindowTest",
+    "cwd": "$ZED_WORKTREE_ROOT/build/tests"
+  },
+  {
+    "label": "CMake Debug: FontTest",
+    "terminal": "integrated",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": "CMake: Build (Linux)",
+    "program": "build/tests/FontTest",
+    "cwd": "$ZED_WORKTREE_ROOT/linux/tests"
+  },
+  {
+    "label": "CMake Debug: WidgetTest",
+    "terminal": "integrated",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "build": "CMake: Build",
+    "program": "build/tests/WidgetTest",
+    "cwd": "$ZED_WORKTREE_ROOT/build/tests"
+  }
+]

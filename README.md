@@ -1,5 +1,4 @@
-# GooseUI -- A Cross-platform GUI Library
-Latest Release: n/a | License [MIT](https://github.com/Hedge239/GooseUI/blob/main/LICENSE.txt)
+Latest Release: n/a | License [Apache License](https://github.com/Hedge239/GooseUI/blob/main/LICENSE.txt)
 
 ---
 

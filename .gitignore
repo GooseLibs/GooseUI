@@ -6,7 +6,6 @@ build/
 # Code Editors
 __cmake_systeminformation/
 .cache/
-.zed/
 
 # Configs
 CMakeUserPresets.json

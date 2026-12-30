@@ -1,0 +1,9 @@
+# Essential
+LIST(
+  APPEND LIB_GOOSEUI_SRC
+)
+
+# Widgets
+LIST(
+  APPEND LIB_GOOSEUI_SRC
+)

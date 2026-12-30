@@ -1,36 +1,32 @@
-#ifndef _GOOSEUI_FONTMANAGER_H_
-#define _GOOSEUI_FONTMANAGER_H_
+#ifndef _LIB_GOOSEUI_FONT_MANAGER_H_
+#define _LIB_GOOSEUI_FONT_MANAGER_H_
+
+#include "GooseUI/font/fontTypes.h"
 
 #include <string>
 #include <unordered_map>
 
-#include "GooseUI/font/fontData.h"
 
 namespace GooseUI
 {
-    namespace absractions
-    {
-        class iFont; // FORWARD DECLERATION
-    }
+    class iFont; // FORWARD DECLERATION
     
-    namespace font
-    { 
-        class manager
-        {
-            manager() = default;
+    class fontManager
+    {
+        fontManager() = default;
 
-            void* _fontFactory = nullptr;
-            std::unordered_map<std::string, absractions::iFont*> _fonts;
+        void* _fontFactory = nullptr;
+        std::unordered_map<std::string, iFont*> _fonts;
 
-            public:
-            static manager& instance();
+        public:
+        static fontManager& instance();
 
-            void setFontFactory(void* factory);
-            void* getFontFactory();
+        void setFontFactory(void* factory);
+        void* getFontFactory();
             
-            absractions::iFont* getFont(const std::string &PathToFont, const font::fontData &fontData);
-        };
-    }
+        iFont* getFont(const std::string &PathToFont, const font::data &fontData);
+    };
 }
 
-#endif /*_GOOSEUI_FONTMANAGER_H_*/
+
+#endif /*_LIB_GOOSEUI_FONT_MANAGER_H_*/

@@ -1,31 +1,27 @@
-#ifndef _GOOSEUI_IFONT_H_
-#define _GOOSEUI_IFONT_H_
+#ifndef _LIB_GOOSEUI_IFONT_H_
+#define _LIB_GOOSEUI_IFONT_H_
 
-#include "GooseUI/font/glyph.h"
-#include "GooseUI/font/atlas.h"
-#include "GooseUI/font/fontData.h"
+#include "GooseUI/font/fontAtlas.h"
+#include "GooseUI/font/fontTypes.h"
 
 #include <cstdint>
 #include <string>
 
 namespace GooseUI
 {
-    namespace absractions
+    class iFont
     {
-        class iFont
-        {
-            public:
-            virtual ~iFont() = default;
-            
-            virtual bool load(const std::string &PathToFont, const font::fontData &fontData) = 0;
-            
-            virtual const font::glyph& getGlyph(uint32_t codepoint) = 0;
-            virtual const font::fontData& getFontData() = 0;
-            virtual font::atlas* getAtlas() = 0;
-        };
+        public:
+        virtual ~iFont() = default;
+        
+        virtual bool load(const std::string &PathToFont, const font::data &fontData) = 0;
+        
+        virtual const font::glyph& getGlyph(uint32_t codepoint) = 0;
+        virtual const font::data& getFontData() = 0;
+        virtual fontAtlas* fontAtlas() = 0;
+    };
 
-        absractions::iFont* createFont();
-    }
+    iFont* createFont();
 }
 
-#endif /*_GOOSEUI_IFONT_H_*/
+#endif /*_LIB_GOOSEUI_IFONT_H_*/
