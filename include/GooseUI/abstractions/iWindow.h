@@ -2,6 +2,7 @@
 #define _LIB_GOOSEUI_IWINDOW_H_
 
 #include "GooseUI/graphics/clientDecoration.h"
+#include "GooseUI/graphics/style.h"
 
 #include <string>
 
@@ -9,6 +10,7 @@
 namespace GooseUI
 {
     class evtDispatcher; // FORWARD DECLERATION
+    class iWidget;       // FORWARD DECLERATION
     
     enum class displayPosistion
     {
@@ -48,7 +50,15 @@ namespace GooseUI
     
     class iWindow
     {
-        public:
+        friend class iWidget;
+
+        void addWidgetToQueue(iWidget *widget);
+        void removeWidgetFromQueue(iWidget *widget);
+
+        protected:
+        std::vector<iWidget*> _widgets;
+
+        clientTitleBarData* _clientDecorations = nullptr;
     };
 }
 
