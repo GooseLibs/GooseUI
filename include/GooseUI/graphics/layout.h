@@ -2,7 +2,7 @@
 #define _LIB_GOOSEUI_LAYOUT_H_
 
 
-namespace gooseUI
+namespace GooseUI
 {
     class layout
     {

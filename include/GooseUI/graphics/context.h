@@ -24,7 +24,7 @@ namespace GooseUI
         public:
         enum class backend { OpenGL }; // VK Support pushed back
 
-        static void init(backend type);
+        static void init(backend type = backend::OpenGL, bool useSystemStyle = true);
 
         static backend getBackendType();
         static iRenderer* getRenderer();

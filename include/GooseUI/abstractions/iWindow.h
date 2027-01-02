@@ -24,6 +24,13 @@ namespace GooseUI
         bottom_right,
         center
     };
+
+    enum class displayService
+    {
+        win32,
+        x11,
+        wayland
+    };
     
     struct windowCreationInfo
     {
@@ -51,14 +58,52 @@ namespace GooseUI
     class iWindow
     {
         friend class iWidget;
-
         void addWidgetToQueue(iWidget *widget);
         void removeWidgetFromQueue(iWidget *widget);
 
         protected:
         std::vector<iWidget*> _widgets;
-
         clientTitleBarData* _clientDecorations = nullptr;
+
+        color _backgroundColor;
+        bool _running;
+
+        public:
+
+        // -- Individual Platform
+        virtual ~iWindow() = default;
+        virtual displayService getDisplayService() const = 0;
+
+        // Configuration
+        virtual void setDecorations(const decorationCreationInfo& info) = 0;
+
+        // Size
+        virtual void setSize(int width, int height) = 0;
+        virtual void isResizeable(bool isResizeable) = 0;
+            
+        virtual void maximize() = 0;
+        virtual void minimize() = 0;
+        virtual void restoreSize() = 0;
+
+        virtual int getWidth() = 0;
+        virtual int getHeight() = 0;
+
+        // Visiblity
+        virtual void isAllwaysOnTop(bool isOnTop) = 0;
+        
+        virtual void show() = 0;
+        virtual void hide() = 0;
+        virtual void close() = 0;
+
+        // Rendering
+        virtual void renderWidgets() = 0;
+        virtual void handelEvents() = 0;
+
+        // -- Default
+        bool isRunning() const { return _running; }
+        bool getClientDecorations(iWidget* deocration){ if(_clientDecorations){ deocration == _clientDecorations->bar; return true; } return false; };
+
+        void setBackgroundColor(color &color){ _backgroundColor = color; }
     };
 }
 

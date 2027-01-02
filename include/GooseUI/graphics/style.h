@@ -1,6 +1,8 @@
 #ifndef _LIB_GOOSEUI_STYLE_H_
 #define _LIB_GOOSEUI_STYLE_H_
 
+#include <optional>
+
 
 namespace GooseUI
 {
@@ -22,6 +24,12 @@ namespace GooseUI
 
         float rounding = 4.0f;
         float padding  = 8.0f;
+    };
+
+    class appStyle
+    {
+        public:
+        static style &getStyle();
     };
 }
 
