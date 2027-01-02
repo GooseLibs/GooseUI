@@ -45,21 +45,25 @@ namespace GooseUI
             out vec4 FragColor;
 
             uniform sampler2D u_Texture;
-            uniform float u_UseTexture;
+            uniform int u_Mode;   // 0 = rect, 1 = text, 2 = image
 
             void main()
             {
-                float textAlpha = texture(u_Texture, TexCoords).r;
-                
                 vec4 color = vColor;
-                color.a *= mix(1.0, textAlpha, u_UseTexture);
-
-                vec2  cornerOffset = abs(vLocal) - vRect.xy + vRect.z;
-                float edgeDistance = length(max(cornerOffset, 0.0)) + min(max(cornerOffset.x, cornerOffset.y), 0.0) - vRect.z;
-                float aaWidth = max(fwidth(edgeDistance), 0.0001);
+                if(u_Mode == 1)
+                {
+                    color.a *= texture(u_Texture, TexCoords).r;
+                }else if(u_Mode == 2)
+                {
+                    color *= texture(u_Texture, TexCoords);
+                }
 
                 if (vRect.x > 0.0) // 0 = plain quad (text, images)
                 {
+                    vec2  cornerOffset = abs(vLocal) - vRect.xy + vRect.z;
+                    float edgeDistance = length(max(cornerOffset, 0.0)) + min(max(cornerOffset.x, cornerOffset.y), 0.0) - vRect.z;
+                    float aaWidth = max(fwidth(edgeDistance), 0.0001);
+                
                     if (vRect.w > 0.0) 
                     {
                         float innerMask = clamp(0.5 - (edgeDistance + vRect.w) / aaWidth, 0.0, 1.0);

@@ -72,7 +72,7 @@ namespace GooseUI
             ~renderer();
 
             int hasContext();
-            context& getContext;
+            context& getContext();
             void setContext(context* ctx);
 
             // Overides
@@ -84,7 +84,7 @@ namespace GooseUI
             unsigned int uploadTexture(const unsigned char* pixelData, int width, int height, bool crispPixels, bool grayscale) override;
             
             void drawRect(float X, float Y, float W, float H, const color &C, float radius, float borderWidth, const color &borderColor) override;
-            void drawTexture(unsigned int ID, float X, float Y, float W, float H, float u0, float u1, float v0, float v1, const color& color) override;
+            void drawTexture(unsigned int ID, float X, float Y, float W, float H, float u0, float u1, float v0, float v1, const color& color, bool isImage = false) override;
             void drawSdfFont() override;
         };
     }
