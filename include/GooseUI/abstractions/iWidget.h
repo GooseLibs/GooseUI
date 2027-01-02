@@ -19,7 +19,7 @@ namespace GooseUI
         layout::scale _scaleing;
 
         int _edgeDistanceArray[4];
-        int alignment;
+        int _alignment;
 
         int _X, _Y;
         int _W, _H;

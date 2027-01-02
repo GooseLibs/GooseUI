@@ -9,6 +9,7 @@ IF(GOOSEUI_OPENGL_SUPPORT)
     LIST(
         APPEND LIB_GOOSEUI_SRC
         "src/platform/gl_loader.cpp"
+        "src/platform/gl_renderer.cpp"
     )
 
     ADD_COMPILE_DEFINITIONS(LIB_GOOSEUI_OPENGL_SUPPORT)

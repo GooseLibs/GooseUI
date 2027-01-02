@@ -20,26 +20,28 @@ namespace GooseUI
             int maxY = 0;
         };
 
-        enum class scale
+        enum scale
         {
-            NONE,
-            VERTICAL,
-            HORIZONTAL,
-            ALL
+            SCALE_NONE,
+            SCALE_VERTICAL,
+            SCALE_HORIZONTAL,
+            SCALE_ALL
         };
 
-        enum class alignment
+        enum alignment
         {
-            TOP = 1 << 0,
-            BOTTOM = 1 << 1,
-            LEFT = 1 << 2,
-            RIGHT = 1 << 3
+            ALIGN_TOP = 1 << 0,
+            ALIGN_BOTTOM = 1 << 1,
+            ALIGN_LEFT = 1 << 2,
+            ALIGN_RIGHT = 1 << 3
         };
 
-        static void getInitalOffesets(int (&edgeDistanceArray)[4], int windowWidth, int windowHeight, int X, int Y, int width, int height);
+        static void getInitalOffsets(int (&edgeDistanceArray)[4], int windowWidth, int windowHeight, int X, int Y, int width, int height);
         
         static void calcBitmapTextLayout(int widgetWidth,  int widgetHeight, float& scale, int& textWidth, int& textHeight);
         static void calcWidgetLayout(
+            bool calcWithPos,
+            
             scale scaleType,
             int alignments,
             restraints restraints,

@@ -101,10 +101,11 @@ namespace GooseUI
 
         // -- Default
         bool isRunning() const { return _running; }
-        bool getClientDecorations(iWidget* deocration){ if(_clientDecorations){ deocration == _clientDecorations->bar; return true; } return false; };
-
+        iWidget* getClientDecorations(){ if(_clientDecorations != nullptr){ return _clientDecorations->bar; } return nullptr; };
         void setBackgroundColor(color &color){ _backgroundColor = color; }
     };
+
+    iWindow* createWindow(const windowCreationInfo& info);
 }
 
 
